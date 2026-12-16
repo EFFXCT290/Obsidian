@@ -15,6 +15,8 @@ Reescribir **todo** el backend en Rust manteniendo **exactamente los mismos endp
 | Stack | Axum + Tokio + SQLx (ver [ARCHITECTURE.md](ARCHITECTURE.md)). |
 | Despliegue | Hoy no corre en ningún sitio: no hay restricciones de downtime ni de migración de datos en producción. |
 | Dónde se trabaja | En una copia local del repo en el PC del dueño (Daniel). |
+| Versiones y seguridad | Últimas versiones estables de todo y mínimos fallos de seguridad posibles (ver [SECURITY.md](SECURITY.md)). |
+| Bugs del tracker | Se corrigen todos los de TRACKER-FINDINGS.md. |
 | Idioma | Daniel escribe en español: responderle en español. Código, identificadores y commits en inglés. |
 
 ## Documentos
@@ -25,7 +27,8 @@ Reescribir **todo** el backend en Rust manteniendo **exactamente los mismos endp
 | [PROGRESS.md](PROGRESS.md) | Estado actual y registro de avances. **Actualízalo al terminar cada sesión.** |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, estructura del crate, mapeo de módulos TS a Rust y convenciones. |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | Comportamientos del backend Node que hay que replicar al pie de la letra (JWT, errores, fechas, números, rate limit, CORS...). |
-| [TRACKER-FINDINGS.md](TRACKER-FINDINGS.md) | Bugs encontrados en el announce/scrape actual y cómo tratarlos en Rust. **Leer antes del paso 2.** |
+| [TRACKER-FINDINGS.md](TRACKER-FINDINGS.md) | Bugs encontrados en el announce/scrape actual y cómo corregirlos en Rust (aprobado). **Leer antes del paso 2.** |
+| [SECURITY.md](SECURITY.md) | Política de versiones, dependencias y seguridad. **Obligatoria.** |
 | [DEV-SETUP.md](DEV-SETUP.md) | Cómo levantar Postgres, la API Node y la API Rust en local para comparar. |
 | [endpoints.md](endpoints.md) | Inventario generado de los 138 endpoints, con auth, handler, uso desde el cliente y estado en Rust. |
 

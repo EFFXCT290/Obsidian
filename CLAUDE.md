@@ -4,7 +4,7 @@ BitTorrent tracker privado. `client/` es Next.js 15; `api/` es el backend actual
 
 ## Trabajo en curso: migración del backend a Rust
 
-Antes de tocar nada, lee `docs/rust-migration/README.md` y `docs/rust-migration/PROGRESS.md`. Ahí están el objetivo, las decisiones tomadas, el plan por pasos y el estado actual.
+Antes de tocar nada, lee `docs/rust-migration/README.md`, `docs/rust-migration/PROGRESS.md` y `docs/rust-migration/SECURITY.md`. Ahí están el objetivo, las decisiones tomadas, el plan por pasos y el estado actual.
 
 Reglas:
 
@@ -13,6 +13,7 @@ Reglas:
 - La lógica del tracker (announce/scrape) se puede corregir según `docs/rust-migration/TRACKER-FINDINGS.md`, una vez confirmado con el dueño.
 - Al portar una ruta: añádela a `api-rs/native-routes.json`, añade un caso a `api-rs/tools/parity/cases.json` y ejecuta `node api-rs/tools/inventory.mjs .`.
 - Al terminar una sesión, actualiza `docs/rust-migration/PROGRESS.md`.
+- Usa siempre las últimas versiones estables (`cargo add`) y cumple `docs/rust-migration/SECURITY.md`.
 - El dueño (Daniel) escribe en español: respóndele en español. Código, identificadores y mensajes de commit en inglés.
 
 ## Comandos útiles

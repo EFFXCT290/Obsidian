@@ -37,7 +37,7 @@ Todo lo de este documento se comprobó contra el código o ejecutando la API Nod
 - Límite: 500 peticiones por ventana de 5 minutos, clave = IP del socket (`request.ip`, sin `trustProxy`).
 - Cabeceras en cada respuesta: `ratelimit-limit: 500`, `ratelimit-remaining: N`, `ratelimit-reset: <segundos>`. En 429 además `retry-after`.
 - Cuerpo del 429: `{"statusCode":429,"error":"Too Many Requests","message":"Too many authentication attempts. Please try again later.","retryAfter":<segundos>}`.
-- Detrás de un proxy inverso todos los usuarios compartirían el mismo contador. Recomendación para Rust: misma API de cabeceras, pero clave por IP real (con `client_ip.rs`) y excluir `/announce` y `/scrape` (el tracker ya tiene su propio control). Confirmar con Daniel.
+- Detrás de un proxy inverso todos los usuarios compartirían el mismo contador. **Decidido (Daniel, 2026-12-16):** en Rust, mismas cabeceras y mismo cuerpo 429, pero clave por IP real (con `client_ip.rs`) y sin aplicar a `/announce` ni `/scrape` (el tracker ya tiene su propio control).
 
 ## CORS (verificado)
 
@@ -69,3 +69,11 @@ Todo lo de este documento se comprobó contra el código o ejecutando la API Nod
 - URLs absolutas (announce, magnet, descargas): se construyen con `API_BASE_URL` o con `x-forwarded-proto` + `host` según el handler; revisa cada uno.
 - Job en segundo plano: `checkHitAndRunGracePeriod()` cada 30 minutos desde el arranque.
 - El Node actual loguea headers completos (incluidos tokens) en cada petición. No replicar.
+
+## Excepciones aprobadas al contrato
+
+No cambian rutas ni formas de respuesta del frontend, pero sí el comportamiento:
+
+- Todo lo de [TRACKER-FINDINGS.md](TRACKER-FINDINGS.md).
+- Rate limit por IP real y sin `/announce` ni `/scrape` (ver arriba).
+- Endurecimientos de [SECURITY.md](SECURITY.md) que solo afectan a peticiones maliciosas o inválidas (p. ej. límites de tamaño, validación de entradas). Si uno cambiaría una respuesta que el cliente Next.js usa, pregunta antes.

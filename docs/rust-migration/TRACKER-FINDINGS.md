@@ -2,7 +2,7 @@
 
 Revisión de `api/src/controllers/announceController.ts` y `api/src/announce_features/*` (2026-12-16).
 
-El announce y el scrape los consumen **clientes BitTorrent**, no el frontend, así que corregir su lógica no rompe el contrato con el cliente Next.js. **Recomendación: corregir todo en la versión Rust.** Confirmar con Daniel antes de empezar el paso 2 y anotar la decisión en PROGRESS.md.
+El announce y el scrape los consumen **clientes BitTorrent**, no el frontend, así que corregir su lógica no rompe el contrato con el cliente Next.js. **Decisión de Daniel (2026-12-16): se corrige todo en la versión Rust.** Las correcciones de la columna "Qué hacer en Rust" están aprobadas; si alguna necesita cambiar el esquema de la base, pregunta antes.
 
 Gravedad: 🔴 rompe el funcionamiento, 🟠 comportamiento incorrecto, 🟡 rendimiento o limpieza.
 

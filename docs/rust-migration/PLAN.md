@@ -24,7 +24,8 @@ Objetivo: tener el esqueleto de `api-rs/` funcionando, con la infraestructura co
 - [ ] En Node, añadir `trustProxy: process.env.TRUST_PROXY === 'true'` al constructor de Fastify en `api/src/index.ts`, para que su rate limit y sus IPs usen la IP real cuando reciba tráfico del proxy Rust.
 - [ ] Rutas triviales nativas: `GET /health`, `GET /config/branding`, `GET /config/registration-mode`, `GET /stats`, `GET /uploads/*` (estático desde `UPLOAD_DIR`).
 - [ ] Fallback 404 con el formato de Fastify cuando `LEGACY_API_URL` no está definido.
-- [ ] Herramienta de paridad: script que lanza la misma petición contra Node (`:3001`) y Rust (`:3002`) y compara estado y JSON (ver DEV-SETUP.md).
+- [ ] Seguridad desde el inicio: `#![forbid(unsafe_code)]`, `cargo audit` y `cargo deny` limpios, CI con clippy y tests (ver [SECURITY.md](SECURITY.md)).
+- [x] Herramienta de paridad: script que lanza la misma petición contra Node (`:3001`) y Rust (`:3002`) y compara estado y JSON (ver DEV-SETUP.md).
 
 **Hecho cuando:** el cliente Next.js funciona entero apuntando a la API Rust (gracias al proxy) y las pruebas de paridad de las rutas nativas pasan.
 
@@ -34,7 +35,7 @@ Objetivo: tener el esqueleto de `api-rs/` funcionando, con la infraestructura co
 
 Objetivo: `GET|POST /announce` y `GET|POST /scrape` nativos en Rust, más el job de hit & run.
 
-- [ ] Leer [TRACKER-FINDINGS.md](TRACKER-FINDINGS.md) y confirmar con Daniel qué bugs se corrigen (la recomendación es corregirlos todos).
+- [x] Decidido: se corrigen todos los bugs de [TRACKER-FINDINGS.md](TRACKER-FINDINGS.md).
 - [ ] Parseo de la query a partir de los **bytes crudos** (info_hash y peer_id son binarios de 20 bytes).
 - [ ] Validación de passkey, usuario activo y torrent aprobado.
 - [ ] Anti-cheat: whitelist/blacklist de cliente, fingerprints, cliente tramposo, abuso de IP, tasa de announce, rate limit por usuario con cooldown, stats inválidas, peer bans, ghost leeching.
