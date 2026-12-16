@@ -1,0 +1,19 @@
+[
+  { "name": "health", "path": "/health" },
+  { "name": "unknown route 404", "path": "/does-not-exist" },
+  { "name": "stats", "path": "/stats" },
+  { "name": "config branding", "path": "/config/branding" },
+  { "name": "config registration mode", "path": "/config/registration-mode" },
+  { "name": "profile without token", "path": "/auth/profile" },
+  { "name": "profile with bad token", "path": "/auth/profile", "headers": { "authorization": "Bearer not-a-jwt" } },
+  { "name": "login empty JSON body", "method": "POST", "path": "/auth/login", "headers": { "content-type": "application/json" } },
+  { "name": "login invalid JSON", "method": "POST", "path": "/auth/login", "body": "{bad" },
+  { "name": "login missing fields", "method": "POST", "path": "/auth/login", "body": {} },
+  { "name": "login wrong credentials", "method": "POST", "path": "/auth/login", "body": { "username": "nobody", "password": "x" } },
+  { "name": "categories", "path": "/categories" },
+  { "name": "announcements", "path": "/announcements" },
+  { "name": "wiki list", "path": "/wiki" },
+  { "name": "CORS allowed origin", "path": "/stats", "headers": { "origin": "http://localhost:3000" } },
+  { "name": "announce missing params", "path": "/announce" },
+  { "name": "profile (auth)", "path": "/auth/profile", "auth": true }
+]
